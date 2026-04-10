@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Bean — Coffee & Ice Cream</title>
+  <meta name="description" content="Artisan coffee and small-batch ice cream in one warm, welcoming space." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..1000;1,9..40,300..1000&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            bean: {
+              50: '#faf6f3',
+              100: '#f0e8e0',
+              200: '#dccdc0',
+              300: '#c4ab96',
+              400: '#a9866c',
+              500: '#8f6b52',
+              600: '#755645',
+              700: '#5f4639',
+              800: '#4f3b32',
+              900: '#43332c',
+              950: '#241a15',
+            },
+            scoop: {
+              50: '#fdf4f7',
+              100: '#fce8f0',
+              200: '#f9d1e2',
+              300: '#f4aac8',
+              400: '#ec7aa5',
+              500: '#df5085',
+              600: '#cb3366',
+              700: '#ac2552',
+              800: '#8f2247',
+              900: '#792042',
+              950: '#4a0c22',
+            },
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-bean-50 text-bean-900 antialiased font-sans">
+  <!-- Nav -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <a href="#hero" class="group flex items-center gap-2">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-bean-900 text-lg font-display font-semibold text-bean-50 transition-transform duration-300 group-hover:scale-105">VB</span>
+        <span class="font-display text-xl font-semibold tracking-tight text-bean-950">Velvet Bean</span>
+      </a>
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Main">
+        <a href="#about" class="text-sm font-medium text-bean-700 transition-colors hover:text-bean-950">About</a>
+        <a href="#menu" class="text-sm font-medium text-bean-700 transition-colors hover:text-bean-950">Menu</a>
+        <a href="#testimonials" class="text-sm font-medium text-bean-700 transition-colors hover:text-bean-950">Stories</a>
+        <a href="#contact" class="text-sm font-medium text-bean-700 transition-colors hover:text-bean-950">Visit</a>
+        <a href="contact.html" class="rounded-full bg-bean-900 px-5 py-2.5 text-sm font-semibold text-bean-50 shadow-sm transition-all hover:bg-bean-800 hover:shadow-md">Contact</a>
+      </nav>
+      <button type="button" id="menu-toggle" class="relative z-50 flex h-11 w-11 items-center justify-center rounded-full border border-bean-200 bg-white/80 text-bean-900 shadow-sm backdrop-blur md:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <span class="sr-only">Menu</span>
+        <svg id="icon-open" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" class="absolute h-5 w-5 opacity-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="mobile-nav" class="pointer-events-none fixed inset-0 z-40 bg-bean-950/40 opacity-0 transition-opacity duration-300 md:hidden" aria-hidden="true"></div>
+    <div id="mobile-panel" class="fixed right-0 top-0 z-40 h-full w-[min(100%,20rem)] translate-x-full border-l border-bean-200 bg-bean-50 shadow-2xl transition-transform duration-300 ease-out md:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <div class="flex h-full flex-col px-6 pb-8 pt-24">
+        <nav class="flex flex-col gap-1" aria-label="Mobile">
+          <a href="#about" class="mobile-link rounded-xl px-4 py-3 text-base font-medium text-bean-800 hover:bg-white">About</a>
+          <a href="#menu" class="mobile-link rounded-xl px-4 py-3 text-base font-medium text-bean-800 hover:bg-white">Menu</a>
+          <a href="#testimonials" class="mobile-link rounded-xl px-4 py-3 text-base font-medium text-bean-800 hover:bg-white">Stories</a>
+          <a href="#contact" class="mobile-link rounded-xl px-4 py-3 text-base font-medium text-bean-800 hover:bg-white">Visit</a>
+          <a href="contact.html" class="mobile-link mt-4 rounded-xl bg-bean-900 px-4 py-3 text-center text-base font-semibold text-bean-50">Contact page</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="relative min-h-[100dvh] overflow-hidden pt-24">
+      <div class="absolute inset-0 bg-gradient-to-br from-bean-100 via-bean-50 to-scoop-100"></div>
+      <div class="absolute -right-32 top-20 h-96 w-96 rounded-full bg-scoop-200/40 blur-3xl"></div>
+      <div class="absolute -left-24 bottom-32 h-80 w-80 rounded-full bg-bean-300/30 blur-3xl"></div>
+      <div class="relative mx-auto flex max-w-6xl flex-col gap-12 px-4 pb-20 pt-8 sm:px-6 lg:flex-row lg:items-center lg:gap-16 lg:px-8 lg:pt-12">
+        <div class="max-w-xl flex-1">
+          <p class="reveal mb-4 inline-flex items-center gap-2 rounded-full border border-bean-200/80 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-bean-600 backdrop-blur-sm">Est. 2019 · Downtown</p>
+          <h1 class="reveal font-display text-4xl font-semibold leading-[1.1] tracking-tight text-bean-950 sm:text-5xl lg:text-6xl">
+            Where <span class="text-scoop-600 italic">velvet</span> coffee meets <span class="text-bean-700">dreamy</span> scoops.
+          </h1>
+          <p class="reveal mt-6 text-lg leading-relaxed text-bean-700 sm:text-xl">
+            Small-batch espresso, house-churned ice cream, and a lounge made for lingering—crafted for locals who want both comfort and a little indulgence.
+          </p>
+          <div class="reveal mt-10 flex flex-wrap gap-4">
+            <a href="#menu" class="inline-flex items-center justify-center rounded-full bg-bean-900 px-8 py-3.5 text-sm font-semibold text-bean-50 shadow-lg shadow-bean-900/20 transition-all hover:-translate-y-0.5 hover:bg-bean-800 hover:shadow-xl">Explore the menu</a>
+            <a href="contact.html" class="inline-flex items-center justify-center rounded-full border-2 border-bean-300 bg-white/70 px-8 py-3.5 text-sm font-semibold text-bean-900 backdrop-blur transition-all hover:border-bean-400 hover:bg-white">Plan your visit</a>
+          </div>
+          <dl class="reveal mt-14 grid grid-cols-3 gap-4 border-t border-bean-200/80 pt-10 sm:gap-8">
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wider text-bean-500">Beans</dt>
+              <dd class="mt-1 font-display text-2xl font-semibold text-bean-900">Single-origin</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wider text-bean-500">Scoops</dt>
+              <dd class="mt-1 font-display text-2xl font-semibold text-bean-900">Daily</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wider text-bean-500">Vibe</dt>
+              <dd class="mt-1 font-display text-2xl font-semibold text-bean-900">Cozy</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="relative flex flex-1 justify-center lg:justify-end">
+          <div class="reveal relative aspect-square w-full max-w-md lg:max-w-lg">
+            <div class="absolute inset-4 rounded-[2rem] bg-gradient-to-tr from-bean-800 to-bean-950 shadow-2xl"></div>
+            <div class="absolute -bottom-4 -right-4 h-40 w-40 rounded-full bg-scoop-400/90 blur-sm sm:h-48 sm:w-48"></div>
+            <div class="relative flex h-full items-center justify-center p-10 sm:p-14">
+              <div class="text-center text-bean-50">
+                <p class="font-display text-5xl font-light sm:text-6xl">☕</p>
+                <p class="mt-4 font-display text-3xl font-semibold sm:text-4xl">+</p>
+                <p class="mt-4 font-display text-5xl font-light sm:text-6xl">🍨</p>
+                <p class="mt-8 text-sm font-medium uppercase tracking-[0.2em] text-bean-200">Velvet Bean</p>
+              </div>
+            </div>
+            <div class="absolute -left-6 top-1/4 hidden animate-float rounded-2xl border border-white/20 bg-white/95 px-4 py-3 shadow-xl sm:block">
+              <p class="text-xs font-semibold text-bean-500">Affogato</p>
+              <p class="text-sm font-medium text-bean-900">Shot + scoop</p>
+            </div>
+            <div class="absolute -right-4 bottom-1/4 hidden animate-float rounded-2xl border border-white/20 bg-white/95 px-4 py-3 shadow-xl [animation-delay:1s] sm:block" style="animation-delay: 1.5s;">
+              <p class="text-xs font-semibold text-scoop-600">New</p>
+              <p class="text-sm font-medium text-bean-900">Salted caramel</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-14 lg:grid-cols-2 lg:gap-20 lg:items-center">
+          <div>
+            <h2 class="reveal font-display text-3xl font-semibold tracking-tight text-bean-950 sm:text-4xl">Roasted slow. Churned fresh.</h2>
+            <p class="reveal mt-6 text-lg leading-relaxed text-bean-700">
+              We started as a micro-roastery with a single ice cream machine in the corner. Today, Velvet Bean is a full experience: morning cortados, afternoon affogatos, and evenings that stretch into dessert and conversation.
+            </p>
+            <ul class="reveal mt-10 space-y-4">
+              <li class="flex gap-4 rounded-2xl border border-bean-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-bean-100 text-xl">🌱</span>
+                <div>
+                  <h3 class="font-semibold text-bean-900">Ethical sourcing</h3>
+                  <p class="mt-1 text-sm text-bean-600">Direct-trade beans and dairy from regional farms we know by name.</p>
+                </div>
+              </li>
+              <li class="flex gap-4 rounded-2xl border border-bean-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-scoop-100 text-xl">✨</span>
+                <div>
+                  <h3 class="font-semibold text-bean-900">Made in-house</h3>
+                  <p class="mt-1 text-sm text-bean-600">Pastries baked daily; ice cream spun in small batches so flavors stay vivid.</p>
+                </div>
+              </li>
+              <li class="flex gap-4 rounded-2xl border border-bean-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-bean-100 text-xl">🤝</span>
+                <div>
+                  <h3 class="font-semibold text-bean-900">Community first</h3>
+                  <p class="mt-1 text-sm text-bean-600">Quiet corners for work, big tables for friends—everyone gets a seat.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="reveal relative">
+            <div class="aspect-[4/5] overflow-hidden rounded-[2rem] bg-bean-200 shadow-2xl">
+              <div class="flex h-full w-full items-center justify-center bg-gradient-to-b from-bean-300/50 to-scoop-200/60 p-8 text-center">
+                <p class="font-display text-2xl font-medium leading-snug text-bean-800 sm:text-3xl">“We believe the best menu is the one you want to share.”</p>
+              </div>
+            </div>
+            <div class="absolute -bottom-6 -left-6 max-w-xs rounded-2xl border border-bean-100 bg-white p-6 shadow-xl">
+              <p class="font-display text-4xl font-semibold text-scoop-600">4.9</p>
+              <p class="mt-1 text-sm text-bean-600">Average from 2,400+ happy guests</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="border-y border-bean-200/80 bg-white py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="reveal text-sm font-semibold uppercase tracking-widest text-scoop-600">The menu</p>
+            <h2 class="reveal mt-2 font-display text-3xl font-semibold text-bean-950 sm:text-4xl">Coffee bar &amp; creamery</h2>
+            <p class="reveal mt-4 max-w-xl text-bean-700">Tap a category—hover on desktop for a gentle lift. Prices are demo placeholders.</p>
+          </div>
+          <div class="reveal flex gap-2 rounded-full bg-bean-100 p-1" role="tablist" aria-label="Menu categories">
+            <button type="button" id="tab-coffee" class="menu-tab rounded-full px-5 py-2 text-sm font-semibold text-bean-900 bg-white shadow-sm" aria-selected="true">Coffee</button>
+            <button type="button" id="tab-icecream" class="menu-tab rounded-full px-5 py-2 text-sm font-semibold text-bean-600" aria-selected="false">Ice cream</button>
+          </div>
+        </div>
+
+        <div id="panel-coffee" class="menu-panel mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="menu-card group reveal rounded-2xl border border-bean-100 bg-bean-50/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-bean-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Velvet Latte</h3>
+              <span class="shrink-0 text-sm font-semibold text-bean-600">$5.50</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">Double ristretto, oat milk, microfoam with vanilla bean dust.</p>
+          </article>
+          <article class="menu-card group reveal rounded-2xl border border-bean-100 bg-bean-50/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-bean-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Honey Cortado</h3>
+              <span class="shrink-0 text-sm font-semibold text-bean-600">$4.75</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">Equal parts espresso and steamed milk, local wildflower honey.</p>
+          </article>
+          <article class="menu-card group reveal rounded-2xl border border-bean-100 bg-bean-50/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-bean-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Cold Brew Flight</h3>
+              <span class="shrink-0 text-sm font-semibold text-bean-600">$8.00</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">Three single-origin concentrates, citrus peel, and sparkling water.</p>
+          </article>
+          <article class="menu-card group reveal rounded-2xl border border-bean-100 bg-bean-50/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-bean-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Mocha Noir</h3>
+              <span class="shrink-0 text-sm font-semibold text-bean-600">$6.25</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">72% dark chocolate, espresso, whipped cream, cocoa nib crunch.</p>
+          </article>
+          <article class="menu-card group reveal rounded-2xl border border-bean-100 bg-bean-50/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-bean-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Pour-over</h3>
+              <span class="shrink-0 text-sm font-semibold text-bean-600">$5.00</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">Rotating microlots, brewed to order on ceramic V60.</p>
+          </article>
+          <article class="menu-card group reveal rounded-2xl border border-bean-100 bg-bean-50/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-bean-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Affogato Classico</h3>
+              <span class="shrink-0 text-sm font-semibold text-bean-600">$7.50</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">Vanilla bean gelato drowned in a double shot—our signature bridge.</p>
+          </article>
+        </div>
+
+        <div id="panel-icecream" class="menu-panel mt-12 hidden grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="menu-card group reveal rounded-2xl border border-scoop-100 bg-scoop-50/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-scoop-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Burnt Honey</h3>
+              <span class="shrink-0 text-sm font-semibold text-scoop-700">$6.00</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">Caramelized honey base with flaky Maldon finish.</p>
+          </article>
+          <article class="menu-card group reveal rounded-2xl border border-scoop-100 bg-scoop-50/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-scoop-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Strawberry Balsamic</h3>
+              <span class="shrink-0 text-sm font-semibold text-scoop-700">$6.50</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">Roasted berries, aged balsamic ribbon, black pepper crackle.</p>
+          </article>
+          <article class="menu-card group reveal rounded-2xl border border-scoop-100 bg-scoop-50/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-scoop-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Olive Oil</h3>
+              <span class="shrink-0 text-sm font-semibold text-scoop-700">$6.25</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">Sicilian oil, sea salt, lemon zest—surprisingly bright.</p>
+          </article>
+          <article class="menu-card group reveal rounded-2xl border border-scoop-100 bg-scoop-50/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-scoop-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Midnight Cocoa</h3>
+              <span class="shrink-0 text-sm font-semibold text-scoop-700">$6.00</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">Dutch cocoa, espresso ripple, cocoa nib toffee.</p>
+          </article>
+          <article class="menu-card group reveal rounded-2xl border border-scoop-100 bg-scoop-50/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-scoop-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Pistachio Rose</h3>
+              <span class="shrink-0 text-sm font-semibold text-scoop-700">$7.00</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">Bronte pistachio, rose water, white chocolate crumble.</p>
+          </article>
+          <article class="menu-card group reveal rounded-2xl border border-scoop-100 bg-scoop-50/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-scoop-200 hover:shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-bean-950">Vegan Coconut Ash</h3>
+              <span class="shrink-0 text-sm font-semibold text-scoop-700">$6.50</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-bean-600">Activated charcoal swirl, young coconut, maple.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <p class="reveal text-sm font-semibold uppercase tracking-widest text-bean-500">Word on the street</p>
+          <h2 class="reveal mt-2 font-display text-3xl font-semibold text-bean-950 sm:text-4xl">Loved by regulars &amp; first-timers</h2>
+        </div>
+        <div class="relative mt-14 overflow-hidden sm:overflow-visible">
+          <div id="testimonial-track" class="flex gap-0 transition-transform duration-500 ease-out will-change-transform sm:gap-6 sm:transform-none">
+            <div class="testimonial-slide flex w-full min-w-full shrink-0 flex-col gap-6 sm:min-w-0 sm:w-1/2 sm:flex-1 sm:flex-row">
+              <blockquote class="reveal flex min-h-[220px] flex-1 flex-col justify-between rounded-2xl border border-bean-100 bg-white p-8 shadow-sm">
+                <p class="text-lg leading-relaxed text-bean-800">“The affogato alone is worth the trip. Staff remembers your order by week two.”</p>
+                <footer class="mt-6 flex items-center gap-3">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-full bg-bean-200 font-display text-sm font-semibold text-bean-800">MK</span>
+                  <div>
+                    <cite class="not-italic font-semibold text-bean-900">Maya K.</cite>
+                    <p class="text-sm text-bean-500">Product designer</p>
+                  </div>
+                </footer>
+              </blockquote>
+              <blockquote class="reveal flex min-h-[220px] flex-1 flex-col justify-between rounded-2xl border border-bean-100 bg-white p-8 shadow-sm">
+                <p class="text-lg leading-relaxed text-bean-800">“Finally a place where the coffee is serious and the ice cream doesn’t feel like an afterthought.”</p>
+                <footer class="mt-6 flex items-center gap-3">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-full bg-scoop-200 font-display text-sm font-semibold text-scoop-900">JR</span>
+                  <div>
+                    <cite class="not-italic font-semibold text-bean-900">Jordan R.</cite>
+                    <p class="text-sm text-bean-500">Food writer</p>
+                  </div>
+                </footer>
+              </blockquote>
+            </div>
+            <div class="testimonial-slide flex w-full min-w-full shrink-0 flex-col gap-6 sm:min-w-0 sm:w-1/2 sm:flex-1 sm:flex-row">
+              <blockquote class="reveal flex min-h-[220px] flex-1 flex-col justify-between rounded-2xl border border-bean-100 bg-white p-8 shadow-sm">
+                <p class="text-lg leading-relaxed text-bean-800">“We had our book club here monthly. Quiet acoustics, perfect lighting, dangerous pastries.”</p>
+                <footer class="mt-6 flex items-center gap-3">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-full bg-bean-100 font-display text-sm font-semibold text-bean-800">SL</span>
+                  <div>
+                    <cite class="not-italic font-semibold text-bean-900">Sam L.</cite>
+                    <p class="text-sm text-bean-500">Teacher</p>
+                  </div>
+                </footer>
+              </blockquote>
+              <blockquote class="reveal flex min-h-[220px] flex-1 flex-col justify-between rounded-2xl border border-bean-100 bg-white p-8 shadow-sm">
+                <p class="text-lg leading-relaxed text-bean-800">“Kid-friendly without feeling kitsch. The honey cortado is my weekly treat.”</p>
+                <footer class="mt-6 flex items-center gap-3">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-full bg-scoop-100 font-display text-sm font-semibold text-scoop-800">AP</span>
+                  <div>
+                    <cite class="not-italic font-semibold text-bean-900">Alex P.</cite>
+                    <p class="text-sm text-bean-500">Parent &amp; regular</p>
+                  </div>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+          <div class="mt-8 flex justify-center gap-2 sm:hidden">
+            <button type="button" class="testimonial-dot h-2.5 w-2.5 rounded-full bg-bean-900 transition-all" data-index="0" aria-label="Slide 1"></button>
+            <button type="button" class="testimonial-dot h-2.5 w-2.5 rounded-full bg-bean-300 transition-all" data-index="1" aria-label="Slide 2"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="border-t border-bean-200/80 bg-gradient-to-b from-bean-100/50 to-bean-50 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p class="reveal text-sm font-semibold uppercase tracking-widest text-bean-600">Visit us</p>
+            <h2 class="reveal mt-2 font-display text-3xl font-semibold text-bean-950 sm:text-4xl">We’re open seven days</h2>
+            <p class="reveal mt-4 text-bean-700">Stop by for a cortado, stay for a scoop—or <a href="contact.html" class="font-semibold text-bean-900 underline decoration-bean-300 underline-offset-2 hover:decoration-bean-500">send a message</a> for private events.</p>
+            <dl class="reveal mt-10 space-y-6">
+              <div class="flex gap-4">
+                <dt class="w-24 shrink-0 text-sm font-semibold text-bean-500">Address</dt>
+                <dd class="text-bean-900">128 Riverfront Ave<br />Demo City, DC 10012</dd>
+              </div>
+              <div class="flex gap-4">
+                <dt class="w-24 shrink-0 text-sm font-semibold text-bean-500">Hours</dt>
+                <dd class="text-bean-900">Mon–Sun · 7am–10pm</dd>
+              </div>
+              <div class="flex gap-4">
+                <dt class="w-24 shrink-0 text-sm font-semibold text-bean-500">Phone</dt>
+                <dd><a href="tel:+15551234567" class="text-bean-900 hover:text-scoop-700">(555) 123-4567</a></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="reveal overflow-hidden rounded-[2rem] border border-bean-200 bg-bean-200/40 shadow-inner">
+            <div class="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-bean-300/30 to-scoop-200/40 p-8">
+              <p class="text-center font-display text-lg text-bean-700">Map placeholder — embed Google Maps or static image for production.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-bean-200 bg-bean-950 text-bean-200">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+        <div>
+          <a href="#hero" class="inline-flex items-center gap-2">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-bean-50 font-display text-lg font-semibold text-bean-900">VB</span>
+            <span class="font-display text-xl font-semibold text-bean-50">Velvet Bean</span>
+          </a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-bean-400">Coffee roasted in-house. Ice cream churned daily. Built as a demo landing page.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-bean-500">Explore</h3>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li><a href="#about" class="hover:text-bean-50 transition-colors">About</a></li>
+              <li><a href="#menu" class="hover:text-bean-50 transition-colors">Menu</a></li>
+              <li><a href="#testimonials" class="hover:text-bean-50 transition-colors">Stories</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-bean-500">Connect</h3>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li><a href="contact.html" class="hover:text-bean-50 transition-colors">Contact</a></li>
+              <li><a href="#" class="hover:text-bean-50 transition-colors">Instagram</a></li>
+              <li><a href="#" class="hover:text-bean-50 transition-colors">Newsletter</a></li>
+            </ul>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-bean-500">Legal</h3>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li><a href="#" class="hover:text-bean-50 transition-colors">Privacy</a></li>
+              <li><a href="#" class="hover:text-bean-50 transition-colors">Accessibility</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="mt-12 border-t border-bean-800 pt-8 text-center text-xs text-bean-500">© <span id="year"></span> Velvet Bean. Demo website.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script>
+    (function ($) {
+      var $header = $('#site-header');
+      var $inner = $header.children().first();
+
+      function setHeaderScrolled() {
+        var y = $(window).scrollTop();
+        if (y > 24) {
+          $inner.addClass('rounded-full border border-bean-200/80 bg-white/85 shadow-md backdrop-blur-md mx-4 sm:mx-6 lg:mx-auto lg:max-w-5xl');
+        } else {
+          $inner.removeClass('rounded-full border border-bean-200/80 bg-white/85 shadow-md backdrop-blur-md mx-4 sm:mx-6 lg:mx-auto lg:max-w-5xl');
+        }
+      }
+
+      $(window).on('scroll', setHeaderScrolled);
+      setHeaderScrolled();
+
+      $('#menu-toggle').on('click', function () {
+        var open = $(this).attr('aria-expanded') === 'true';
+        $(this).attr('aria-expanded', !open);
+        $('#mobile-nav').toggleClass('opacity-0 pointer-events-none', open).toggleClass('opacity-100', !open);
+        $('#mobile-panel').toggleClass('translate-x-full', open).toggleClass('translate-x-0', !open);
+        $('#icon-open').toggleClass('opacity-0', !open);
+        $('#icon-close').toggleClass('opacity-0', open);
+        $('body').toggleClass('overflow-hidden', !open);
+      });
+
+      $('.mobile-link').on('click', function () {
+        $('#menu-toggle').attr('aria-expanded', 'false');
+        $('#mobile-nav').addClass('opacity-0 pointer-events-none').removeClass('opacity-100');
+        $('#mobile-panel').addClass('translate-x-full').removeClass('translate-x-0');
+        $('#icon-open').removeClass('opacity-0');
+        $('#icon-close').addClass('opacity-0');
+        $('body').removeClass('overflow-hidden');
+      });
+
+      $('a[href^="#"]').on('click', function (e) {
+        var id = this.getAttribute('href');
+        if (id.length > 1) {
+          var $t = $(id);
+          if ($t.length) {
+            e.preventDefault();
+            $('html, body').animate({ scrollTop: $t.offset().top - 80 }, 520, 'swing');
+          }
+        }
+      });
+
+      $('#tab-coffee, #tab-icecream').on('click', function () {
+        var coffee = this.id === 'tab-coffee';
+        $('#tab-coffee').attr('aria-selected', coffee).toggleClass('bg-white shadow-sm text-bean-900', coffee).toggleClass('text-bean-600', !coffee);
+        $('#tab-icecream').attr('aria-selected', !coffee).toggleClass('bg-white shadow-sm text-bean-900', !coffee).toggleClass('text-bean-600', coffee);
+        $('#panel-coffee').toggleClass('hidden', !coffee);
+        $('#panel-icecream').toggleClass('hidden', coffee);
+      });
+
+      var testimonialIndex = 0;
+      var totalSlides = 2;
+      var testimonialTimer = null;
+
+      function goTestimonial(i) {
+        testimonialIndex = i;
+        if (window.matchMedia('(min-width: 640px)').matches) {
+          $('#testimonial-track').css('transform', '');
+        } else {
+          $('#testimonial-track').css('transform', 'translateX(-' + (i * 100) + '%)');
+        }
+        $('.testimonial-dot').removeClass('bg-bean-900 scale-125').addClass('bg-bean-300');
+        $('.testimonial-dot[data-index="' + i + '"]').removeClass('bg-bean-300').addClass('bg-bean-900 scale-125');
+      }
+
+      function startTestimonialAutoplay() {
+        clearInterval(testimonialTimer);
+        testimonialTimer = setInterval(function () {
+          if (!window.matchMedia('(min-width: 640px)').matches) {
+            goTestimonial((testimonialIndex + 1) % totalSlides);
+          }
+        }, 7000);
+      }
+
+      $('.testimonial-dot').on('click', function () {
+        goTestimonial(parseInt($(this).data('index'), 10));
+      });
+
+      $('#testimonials').on('mouseenter', function () {
+        clearInterval(testimonialTimer);
+      });
+      $('#testimonials').on('mouseleave', function () {
+        startTestimonialAutoplay();
+      });
+
+      $(window).on('resize', function () {
+        goTestimonial(testimonialIndex);
+      });
+
+      goTestimonial(0);
+      startTestimonialAutoplay();
+
+      function revealInView() {
+        var w = $(window);
+        var wh = w.height();
+        $('.reveal').each(function () {
+          var $el = $(this);
+          if ($el.data('revealed')) return;
+          var top = $el.offset().top;
+          if (w.scrollTop() + wh * 0.88 > top) {
+            $el.data('revealed', true);
+            $el.addClass('opacity-100 translate-y-0');
+          }
+        });
+      }
+
+      $('.reveal').addClass('opacity-0 translate-y-6 transition-all duration-700 ease-out');
+      $(window).on('scroll resize', revealInView);
+      revealInView();
+
+      $('#year').text(new Date().getFullYear());
+    })(jQuery);
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Velvet Bean</title>
+  <meta name="description" content="Get in touch with Velvet Bean for events, feedback, or reservations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..1000;1,9..40,300..1000&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            bean: {
+              50: '#faf6f3',
+              100: '#f0e8e0',
+              200: '#dccdc0',
+              300: '#c4ab96',
+              400: '#a9866c',
+              500: '#8f6b52',
+              600: '#755645',
+              700: '#5f4639',
+              800: '#4f3b32',
+              900: '#43332c',
+              950: '#241a15',
+            },
+            scoop: {
+              50: '#fdf4f7',
+              100: '#fce8f0',
+              200: '#f9d1e2',
+              300: '#f4aac8',
+              400: '#ec7aa5',
+              500: '#df5085',
+              600: '#cb3366',
+              700: '#ac2552',
+              800: '#8f2247',
+              900: '#792042',
+              950: '#4a0c22',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-dvh bg-bean-50 text-bean-900 antialiased font-sans">
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <a href="coffe.html#hero" class="group flex items-center gap-2">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-bean-900 text-lg font-display font-semibold text-bean-50 transition-transform duration-300 group-hover:scale-105">VB</span>
+        <span class="font-display text-xl font-semibold tracking-tight text-bean-950">Velvet Bean</span>
+      </a>
+      <nav class="flex items-center gap-4" aria-label="Main">
+        <a href="coffe.html#menu" class="hidden text-sm font-medium text-bean-700 transition-colors hover:text-bean-950 sm:inline">Menu</a>
+        <a href="coffe.html" class="rounded-full bg-bean-900 px-5 py-2.5 text-sm font-semibold text-bean-50 shadow-sm transition-all hover:bg-bean-800 hover:shadow-md">Back to home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pt-28 pb-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-widest text-scoop-600">Contact</p>
+      <h1 class="mt-2 font-display text-4xl font-semibold tracking-tight text-bean-950 sm:text-5xl">Say hello</h1>
+      <p class="mt-4 text-lg text-bean-700">Private tastings, press, partnerships, or just a note—we read every message. Demo form; nothing is sent to a server.</p>
+
+      <form id="contact-form" class="mt-12 space-y-6" novalidate>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="name" class="block text-sm font-semibold text-bean-800">Name</label>
+            <input type="text" id="name" name="name" required autocomplete="name" class="mt-2 w-full rounded-xl border border-bean-200 bg-white px-4 py-3 text-bean-900 shadow-sm outline-none transition-shadow focus:border-bean-400 focus:ring-2 focus:ring-bean-300/40" placeholder="Jordan Rivers" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-semibold text-bean-800">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email" class="mt-2 w-full rounded-xl border border-bean-200 bg-white px-4 py-3 text-bean-900 shadow-sm outline-none transition-shadow focus:border-bean-400 focus:ring-2 focus:ring-bean-300/40" placeholder="you@example.com" />
+          </div>
+        </div>
+        <div>
+          <label for="topic" class="block text-sm font-semibold text-bean-800">Topic</label>
+          <select id="topic" name="topic" class="mt-2 w-full rounded-xl border border-bean-200 bg-white px-4 py-3 text-bean-900 shadow-sm outline-none transition-shadow focus:border-bean-400 focus:ring-2 focus:ring-bean-300/40">
+            <option>General question</option>
+            <option>Private event</option>
+            <option>Press &amp; media</option>
+            <option>Wholesale</option>
+          </select>
+        </div>
+        <div>
+          <label for="message" class="block text-sm font-semibold text-bean-800">Message</label>
+          <textarea id="message" name="message" rows="5" required class="mt-2 w-full resize-y rounded-xl border border-bean-200 bg-white px-4 py-3 text-bean-900 shadow-sm outline-none transition-shadow focus:border-bean-400 focus:ring-2 focus:ring-bean-300/40" placeholder="Tell us about your visit idea, date range, or question."></textarea>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="submit" id="submit-btn" class="inline-flex items-center justify-center rounded-full bg-bean-900 px-8 py-3.5 text-sm font-semibold text-bean-50 shadow-lg shadow-bean-900/15 transition-all hover:-translate-y-0.5 hover:bg-bean-800 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0">
+            Send message
+          </button>
+          <a href="tel:+15551234567" class="text-sm font-semibold text-bean-700 underline decoration-bean-300 underline-offset-2 hover:text-scoop-700">Or call (555) 123-4567</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 translate-y-24 opacity-0 transition-all duration-500 ease-out" role="status" aria-live="polite">
+    <div class="rounded-full border border-bean-200 bg-bean-950 px-6 py-3 text-sm font-medium text-bean-50 shadow-xl">Thanks—your demo message is “sent.”</div>
+  </div>
+
+  <footer class="border-t border-bean-200 bg-white py-10">
+    <div class="mx-auto max-w-6xl px-4 text-center text-sm text-bean-600 sm:px-6">
+      <a href="coffe.html" class="font-semibold text-bean-900 hover:text-scoop-700">← Return to landing page</a>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script>
+    (function ($) {
+      var $header = $('#site-header');
+      var $inner = $header.children().first();
+
+      function setHeaderScrolled() {
+        var y = $(window).scrollTop();
+        if (y > 12) {
+          $inner.addClass('rounded-full border border-bean-200/80 bg-white/90 shadow-md backdrop-blur-md mx-4 sm:mx-6 lg:mx-auto lg:max-w-5xl');
+        } else {
+          $inner.removeClass('rounded-full border border-bean-200/80 bg-white/90 shadow-md backdrop-blur-md mx-4 sm:mx-6 lg:mx-auto lg:max-w-5xl');
+        }
+      }
+
+      $(window).on('scroll', setHeaderScrolled);
+      setHeaderScrolled();
+
+      $('#contact-form').on('submit', function (e) {
+        e.preventDefault();
+        var $btn = $('#submit-btn');
+        $btn.prop('disabled', true).text('Sending…');
+        window.setTimeout(function () {
+          $btn.prop('disabled', false).text('Send message');
+          var $toast = $('#toast');
+          $toast.removeClass('translate-y-24 opacity-0').addClass('translate-y-0 opacity-100');
+          window.setTimeout(function () {
+            $toast.addClass('translate-y-24 opacity-0').removeClass('translate-y-0 opacity-100');
+          }, 3200);
+        }, 650);
+      });
+    })(jQuery);
+  </script>
+</body>
+</html>
